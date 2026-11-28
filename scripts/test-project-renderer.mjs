@@ -98,38 +98,55 @@ for (const relativePath of ["resume/project_data.js", "resume/projects.js"]) {
 }
 domContentLoaded();
 
-assert.equal(renderedCards.length, 4, "All four project cards should render");
-assert.equal(renderedCards[0].nodes[".project-title"].textContent, "Spotify Info");
-assert.equal(renderedCards[0].imageLink.removed, false, "Spotify Info should reserve its image area when media exists");
+assert.equal(renderedCards.length, 5, "All five project cards should render");
+assert.equal(renderedCards[0].nodes[".project-title"].textContent, "Sudoku");
+assert.equal(renderedCards[0].imageLink.removed, false, "Sudoku should show its cover image");
 assert.equal(
     renderedCards[0].nodes[".project-image"].src,
+    "https://storage.googleapis.com/sc-other/projects/sudoku.png",
+);
+assert.equal(
+    renderedCards[0].nodes[".project-button"].href,
+    "https://github.com/sanghoon5499/sudoku",
+);
+assert.equal(renderedCards[0].liveAction.hidden, false, "Sudoku should show its hosted-page action");
+assert.equal(
+    renderedCards[0].nodes[".project-live-button"].href,
+    "https://sanghoon5499.github.io/sudoku/",
+);
+assert.equal(renderedCards[0].nodes[".project-live-button"].textContent, "Try it");
+
+assert.equal(renderedCards[1].nodes[".project-title"].textContent, "Spotify Info");
+assert.equal(renderedCards[1].imageLink.removed, false, "Spotify Info should reserve its image area when media exists");
+assert.equal(
+    renderedCards[1].nodes[".project-image"].src,
     "https://storage.googleapis.com/sc-other/projects/webp/spotify.webp",
     "Spotify Info should prefer its configured WebP image",
 );
-assert.equal(renderedCards[0].nodes[".project-image"].loading, "lazy");
-assert.equal(renderedCards[0].nodes[".project-image"].decoding, "async");
-renderedCards[0].nodes[".project-image"].dispatch("error");
+assert.equal(renderedCards[1].nodes[".project-image"].loading, "lazy");
+assert.equal(renderedCards[1].nodes[".project-image"].decoding, "async");
+renderedCards[1].nodes[".project-image"].dispatch("error");
 assert.equal(
-    renderedCards[0].nodes[".project-image"].src,
+    renderedCards[1].nodes[".project-image"].src,
     "https://storage.googleapis.com/sc-other/projects/spotify.png",
     "Spotify Info should fall back to its configured PNG image",
 );
-assert.equal(renderedCards[0].imageLink.removed, false, "The PNG fallback should retain the image area");
-renderedCards[0].nodes[".project-image"].dispatch("error");
-assert.equal(renderedCards[0].imageLink.removed, true, "Missing placeholder files should leave the card image-free");
+assert.equal(renderedCards[1].imageLink.removed, false, "The PNG fallback should retain the image area");
+renderedCards[1].nodes[".project-image"].dispatch("error");
+assert.equal(renderedCards[1].imageLink.removed, true, "Missing placeholder files should leave the card image-free");
 assert.equal(
-    renderedCards[0].nodes[".project-button"].href,
+    renderedCards[1].nodes[".project-button"].href,
     "https://github.com/sanghoon5499/spotify_info",
 );
-assert.equal(renderedCards[0].liveAction.hidden, false, "Spotify Info should show its hosted-page action");
+assert.equal(renderedCards[1].liveAction.hidden, false, "Spotify Info should show its hosted-page action");
 assert.equal(
-    renderedCards[0].nodes[".project-live-button"].href,
+    renderedCards[1].nodes[".project-live-button"].href,
     "https://sanghoon5499.github.io/spotify_info/",
 );
-assert.equal(renderedCards[0].nodes[".project-live-button"].textContent, "Try it");
-assert.equal(renderedCards[1].liveAction.hidden, true, "Projects without hosted pages should omit the second action");
-assert.equal(renderedCards[1].imageLink.removed, false, "Projects with images should retain them");
-assert.match(renderedCards[1].nodes[".project-image"].src, /cafe_logger_usage\.JPG$/);
-assert.equal(container.hasOddCards, false, "Four cards should fill the two-column grid");
+assert.equal(renderedCards[1].nodes[".project-live-button"].textContent, "Try it");
+assert.equal(renderedCards[2].liveAction.hidden, true, "Projects without hosted pages should omit the second action");
+assert.equal(renderedCards[2].imageLink.removed, false, "Projects with images should retain them");
+assert.match(renderedCards[2].nodes[".project-image"].src, /cafe_logger_usage\.JPG$/);
+assert.equal(container.hasOddCards, true, "Five cards should preserve the final empty grid cell");
 
 console.log("Project renderer tests passed.");
