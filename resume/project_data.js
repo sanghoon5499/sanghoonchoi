@@ -4,6 +4,17 @@ window.siteContent.projects = {
     imageBase: "https://storage.googleapis.com/sc-other/projects/",
     items: [
         {
+            title: "Sudoku",
+            date: "Nov 28, 2026",
+            image: "sudoku.png",
+            link: "https://github.com/sanghoon5499/sudoku",
+            liveLink: "https://sanghoon5499.github.io/sudoku/",
+            description: "A responsive browser-based Sudoku game with notes, autosave, and locally generated puzzles.",
+            techStack: "Built with vanilla JavaScript, HTML, and CSS. Puzzles are generated and validated in the browser without a backend.",
+            buttonText: "Github",
+            liveButtonText: "Try it",
+        },
+        {
             title: "Spotify Info",
             date: "Aug 29, 2026",
             image: "spotify.png",
